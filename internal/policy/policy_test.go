@@ -119,6 +119,7 @@ func TestPermitActivationOnlyInsideWindow(t *testing.T) {
 	ctx := baseline()
 	ctx.Status = "approved"
 	ctx.Now = ctx.StartsAt
+	check(t).allowed(EvaluatePermitCanBeActivated(ctx))
 	ctx.Now = ctx.EndsAt
 	checkDenied(t, "permit_window").denied(EvaluatePermitCanBeActivated(ctx))
 }
